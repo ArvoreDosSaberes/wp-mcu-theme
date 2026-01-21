@@ -51,6 +51,42 @@
         <?php }?>
             <div class="entry-content">
                 <?php the_content(); ?>
+                <?php
+                    global $page, $numpages, $multipage;
+
+                    if ( $multipage ) {
+                        $vw_newspaper_prev_link = '';
+                        $vw_newspaper_next_link = '';
+
+                        if ( $page > 1 ) {
+                            $vw_newspaper_prev_link = _wp_link_page( $page - 1 ) . esc_html__( 'Anterior', 'vw-newspaper' ) . '</a>';
+                        } else {
+                            $vw_newspaper_prev_link = '<span class="vw-post-pages__disabled">' . esc_html__( 'Anterior', 'vw-newspaper' ) . '</span>';
+                        }
+
+                        if ( $page < $numpages ) {
+                            $vw_newspaper_next_link = _wp_link_page( $page + 1 ) . esc_html__( 'Próxima', 'vw-newspaper' ) . '</a>';
+                        } else {
+                            $vw_newspaper_next_link = '<span class="vw-post-pages__disabled">' . esc_html__( 'Próxima', 'vw-newspaper' ) . '</span>';
+                        }
+
+                        $vw_newspaper_numbers = wp_link_pages(
+                            array(
+                                'before'      => '<div class="vw-post-pages__numbers">',
+                                'after'       => '</div>',
+                                'separator'   => '',
+                                'pagelink'    => '%',
+                                'echo'        => 0,
+                            )
+                        );
+
+                        echo '<nav class="vw-post-pages" aria-label="' . esc_attr__( 'Paginação do artigo', 'vw-newspaper' ) . '">';
+                            echo '<div class="vw-post-pages__prev">' . $vw_newspaper_prev_link . '</div>';
+                            echo $vw_newspaper_numbers;
+                            echo '<div class="vw-post-pages__next">' . $vw_newspaper_next_link . '</div>';
+                        echo '</nav>';
+                    }
+                ?>
                 <?php if(get_theme_mod('vw_newspaper_toggle_tags',false)==1){ ?>
                     <div class="tags"><?php the_tags(); ?></div>
                 <?php } ?>    
